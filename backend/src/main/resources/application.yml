@@ -1,0 +1,28 @@
+server:
+  address: ${STUDIO_BIND:127.0.0.1}
+  port: ${STUDIO_PORT:8710}
+  error:
+    include-message: never
+spring:
+  application:
+    name: singflow-studio
+  datasource:
+    url: ${STUDIO_DB_URL:jdbc:h2:file:./data/studio;AUTO_SERVER=TRUE}
+    username: ${STUDIO_DB_USER:sa}
+    password: ${STUDIO_DB_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 205MB
+  threads:
+    virtual:
+      enabled: true
+studio:
+  data-dir: ${STUDIO_DATA_DIR:./data}
+  ffmpeg: ${FFMPEG_PATH:ffmpeg}
+  ffprobe: ${FFPROBE_PATH:ffprobe}
+  max-workers: ${STUDIO_MAX_WORKERS:2}
+logging:
+  level:
+    root: INFO
+    studio.singflow: INFO
